@@ -1,0 +1,30 @@
+<main class="page">
+  <section class="content">
+    <h1>Todo list</h1>
+
+    <p>Total: {{ (todos$ | async)?.length ?? 0 }}</p>
+    <p>Pendentes: {{ (pendingTodos$ | async)?.length ?? 0 }}</p>
+
+    @if (loading$ | async) {
+      <p>Carregando...</p>
+    }
+
+    @if (error$ | async; as error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <ul>
+      @for (todo of (todos$ | async) ?? []; track todo.id) {
+        <li>
+          <span>
+            {{ todo.title }} - {{ todo.completed ? 'Concluida' : 'Pendente' }}
+          </span>
+
+          <button type="button" (click)="toggleTodo(todo.id)">
+            {{ todo.completed ? 'Reabrir' : 'Concluir' }}
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+</main>
